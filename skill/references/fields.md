@@ -26,7 +26,7 @@ In a list's rows the flags lose their `is_`: `vpn` there is `is_vpn` here. An em
 
 - `is_hosting`: a hosting or cloud network, so most likely a server or a script.
 - `is_cdn`: a CDN's address, which usually fetches a page for someone else.
-- `is_bot`: a crawler, a monitor or another automated client uses the address. `bot.identity` is `verified` when the operator vouches for the address, `declared` when the client only names itself, `spoofed` when it claims a bot whose operator uses other addresses, and `undeclared` when it poses as a browser.
+- `is_bot`: a crawler, a monitor or another automated client uses the address. `bot.identity` is `verified` when the operator vouches for the address, `declared` when the client only names itself, `spoofed` when it claims a bot whose operator uses other addresses, and `undeclared` when it poses as a browser. `spoofed` and `undeclared` are the ones to point out.
 - `user_agent`, only when you passed one: `verdict` is `verified` for the real crawler, `spoofed` for a client forging its agent, `unverifiable` where no published list can confirm it, and `not_bot` for a browser, an app or a script.
 - `is_ssh`, `is_smtp`, `is_web`, `is_dns_resolver`: a server of that kind answered on the address, which a home connection rarely has.
 - `is_anycast`: the address is announced from many places at once, as `8.8.8.8` is, so its country says little.
