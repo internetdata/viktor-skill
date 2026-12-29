@@ -2,6 +2,8 @@
 
 A field missing from an answer and named in `coverage.not_included` wasn't checked. A field that is there and `false` was.
 
+In a list's rows the flags lose their `is_`: `vpn` there is `is_vpn` here. An empty `kinds` means that nothing was found among what was checked.
+
 ## Where and whose
 
 - `location`: the country and timezone, and on a paid plan the region, city and coordinates. For a VPN or a proxy it's where the server or the exit stands, so the person can be somewhere else.

@@ -1,6 +1,6 @@
 ---
 name: internetdata
-description: "Look up IP addresses, domains and AS numbers with InternetData: where an address is, whose network it's on, which company uses it and where to report abuse from it, whether it's a VPN, a proxy, Tor, a privacy relay, a hosting provider or a crawler, what a domain's DNS records say and whether it's a disposable email domain, and who operates an AS. Use when someone shares an IP address, a log, or an export of sign-ups, orders or logins and asks where they came from or who is behind them, when they ask about a domain or the domain of an email address, or when they ask who runs a network such as AS15169."
+description: "Look up IP addresses, domains and AS numbers with InternetData: where an address is, whose network it's on, which company uses it and where to report abuse from it, whether it's a VPN, a proxy, Tor, a privacy relay, a hosting provider or a crawler, what a domain's DNS records say and whether it's a disposable email domain, and who operates an AS. Use when someone shares an IP address, a log, or an export of sign-ups, orders or logins and asks where they came from or who is behind them, when they ask about a domain or the domain of an email address, or when they ask who runs a network such as AS15169, or how many addresses a VPN service has and where."
 ---
 
 # Look up addresses, domains and networks with InternetData
@@ -15,11 +15,19 @@ The answers come from InternetData's MCP server, `https://mcp.internetdata.io/mc
 | Several addresses, a log or an export | `lookup_ips`, once, with every distinct address |
 | A domain, a link or an email address | `lookup_domain`, with the domain alone, in lower case |
 | An AS number, with or without `AS` in front | `lookup_asn`, with the number |
+| Several domains, or several AS numbers | `lookup_domains` or `lookup_asns`, with up to 100 in a call |
+| A question about a VPN or a privacy relay itself, such as how big it is | `lookup_provider`, with its name |
 | A question about the plan or the quota | `my_entitlement` |
 
-Pass the tools only addresses, domains, AS numbers and user agents. Names, full email addresses and order numbers stay in the chat.
+Pass the tools only addresses, domains, AS numbers, the names of VPN services and user agents. People's names, full email addresses and order numbers stay in the chat.
 
-`lookup_ips` splits a long list by itself, so never split it or call `lookup_ip` in a loop. More than 10 addresses take a key on a paid plan: on any other key each of them comes back as a `bad_request` error, so say that and offer to look up the 10 that matter most. Where a log line has the client's user agent beside its address, pass it too, as `user_agent` to `lookup_ip` or in `user_agents` to `lookup_ips`, keyed by address, and the answer says whether a crawler is the one it claims to be.
+A whole file is the one exception, and it's for the person to allow. If you're offered `check_file`, it sends InternetData everything in the file, names and emails included, and gives the file back as a CSV with the answers added. InternetData deletes the file once it's read, and the checked copy within two days. Tell the person that and ask before you use it. Every line has to be passed along, so it suits a short file that they want back with the answers in it. For a long one, or if they'd rather not, take the addresses out and use `lookup_ips`.
+
+On a yes, name the client's column in `ip_column` when the file has several. The answer lists the first 100 rows, flagged ones first, and the CSV holds them all. A file that needs more lookups than the quota has left is refused, and the answer says what going on would do: the rest is billed, or only some addresses are checked. Pass that on with both numbers, and only on another yes call again with `allow_past_quota: true`.
+
+`lookup_ips` splits a long list by itself, so never split it or call `lookup_ip` in a loop. More than 10 addresses take a key on a paid plan: on any other key the whole list comes back refused, so say that and offer to look up the 10 that matter most. Where a log line has the client's user agent beside its address, pass it too, as `user_agent` to `lookup_ip` or in `user_agents` to `lookup_ips`, keyed by address, and the answer says whether a crawler is the one it claims to be.
+
+A list is answered short: how many were checked and flagged, a count for each kind, and a row for each address, flagged ones first. In a row, `kinds` holds the flags without their `is_`, the most telling first, and `also` holds the ones that describe an address without flagging it. The rows stop at 250, and `left_out` says how many are missing: pass `detail: "rows"` for a row for every address. When you need more about a few of them, such as the company, the abuse contact or whose bot it is, call again with those alone and `detail: "full"`.
 
 ## Read `coverage` before anything else
 
@@ -29,21 +37,27 @@ Pass the tools only addresses, domains, AS numbers and user agents. Names, full 
 
 Start with where it is and whose network it's on, in one sentence, then the company that uses it, if the answer has one. Add each flag that came back true, with the provider's name where there is one, and finish with what wasn't checked. Give the abuse contact when someone wants to report the address. `references/fields.md` says what each field means and how much weight it carries.
 
-An address with `is_bogon: true` is private or reserved, so it's a machine on an internal network and says nothing about a visitor. If a whole log is like that, it recorded a proxy or load balancer in place of the client: say so, and ask for the column with the client's address.
+An address with `is_bogon: true`, or `bogon` in a row's `also`, is private or reserved, so it's a machine on an internal network and says nothing about a visitor. If a whole log is like that, it recorded a proxy or load balancer in place of the client: say so, and ask for the column with the client's address.
 
 ## A log or an export
 
 1. Find the client's address in each record, and say which column you took it from. Keep the record's own details beside it, such as the user, the order and the time.
-2. Look up every distinct address in one `lookup_ips` call, then join the answers back onto the records.
-3. Reply with the count that answers the question, by country, by network or by flag, then the records worth a look with the reason for each. Put up to about 15 rows in the message, and attach the full table as a CSV when there are more.
-4. Say what only the whole list shows: one company or network behind many accounts, one address used by several people, or a country that doesn't match what the customer entered.
-5. List each address whose entry is an error as not checked, and never count it with the others.
+2. Look up every distinct address in one `lookup_ips` call, with `detail: "rows"` past 250 of them, then join the rows back onto the records.
+3. Reply with the count that answers the question, by country, by network or by flag. Count records, since `lookup_ips` counts an address once however many of them share it. Then give the records worth a look with the reason for each. Put up to about 15 rows in the message, and attach the full table as a CSV when there are more.
+4. Say what only the whole list shows: one network or provider behind many accounts, which `shared` names for the flagged ones, one address used by several people, or a country that doesn't match what the customer entered.
+5. `unanswered` is how many addresses got no answer, and `errors` says why. Report those as not checked, and never count them with the others.
 
 ## A domain or an AS
 
 For a domain, say whether it's registered and whether it has MX records, since a domain without them can't receive mail. Where the plan covers it, add `is_disposable`, the company, and the records with the day each was last seen. These come from InternetData's latest snapshots, so for a record someone changed today, tell them it may not show yet.
 
 For an AS, give its operator, country, registry and allocation date, then its size where the plan covers it. A large AS returns only the first 100 of its prefixes and neighbors, so take each count from the count fields and `truncated`, never from the length of a list. An AS with an empty name is one InternetData doesn't know.
+
+Several at once come back as a row each. A domain's row says whether it's registered, takes mail or is disposable, and the company behind it. An AS's row says who runs it, its country and its size. When a row isn't enough, look that one up on its own.
+
+## A VPN or a privacy relay by name
+
+`lookup_provider` says how many addresses a service has, in which countries, cities and networks, and how that changed in four weeks. Give the numbers with their day, and link the `page` they come from. When it isn't sure which service a name means, `provider` is empty: ask which of the ones in `others` they meant. It doesn't know proxy companies.
 
 ## When a call is refused
 

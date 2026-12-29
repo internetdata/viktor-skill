@@ -26,10 +26,13 @@ A free key, with no card, answers the basics: an address's country, network and 
 - "Here are today's sign-ups. Which ones came through a VPN or a proxy?"
 - "Can mailinator.com receive mail, and is it a disposable email domain?"
 - "Who runs AS9009?"
+- "How many addresses does Mullvad have, and in which countries?"
 
 ## What it sends
 
-Viktor sends the addresses, domains, AS numbers and user agents it looks up to `https://mcp.internetdata.io/mcp`, which calls the InternetData API with the key you picked. The skill tells Viktor to keep names, full email addresses and order numbers in the chat. It's plain Markdown and runs nothing. Our privacy policy is at [internetdata.io/privacy](https://internetdata.io/privacy?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill), and questions go to support@internetdata.io.
+Viktor sends the addresses, domains, AS numbers and user agents it looks up, and the names of VPN services, to `https://mcp.internetdata.io/mcp`, which calls the InternetData API with the key you picked. The skill tells Viktor to keep people's names, full email addresses and order numbers in the chat, and to ask you before it sends a whole file. We delete the file once it's read, and the checked copy within two days.
+
+The skill is plain Markdown and runs nothing. Our privacy policy is at [internetdata.io/privacy](https://internetdata.io/privacy?utm_source=readme&utm_medium=referral&utm_campaign=viktor-skill), and questions go to support@internetdata.io.
 
 ## Other Libraries
 
