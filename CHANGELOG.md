@@ -2,6 +2,18 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.3 - 2026-12-29
+
+### Fixes
+
+- Count an address under every kind it is, not its first alone ([`13ae15e`](https://github.com/internetdata/viktor-skill/commit/13ae15e255e1d35e8531f970c017d0c67649006f))
+- Say how many of a hosting or proxy count are privacy relays ([`8f7f6f9`](https://github.com/internetdata/viktor-skill/commit/8f7f6f9561d375308b325ecc822edaba95887813))
+- Say which addresses were never checked, in the CSV too ([`13ae15e`](https://github.com/internetdata/viktor-skill/commit/13ae15e255e1d35e8531f970c017d0c67649006f))
+- Say before a whole file goes that a free key has only 10 of its addresses checked, and attach the checked copy rather than its link ([`13ae15e`](https://github.com/internetdata/viktor-skill/commit/13ae15e255e1d35e8531f970c017d0c67649006f))
+- Report a client that forges a crawler's user agent, and say when an ISP proxy's operator is only likely ([`13ae15e`](https://github.com/internetdata/viktor-skill/commit/13ae15e255e1d35e8531f970c017d0c67649006f))
+- Ask which VPN service was meant when two share a name, and give the total beside a top 10 ([`13ae15e`](https://github.com/internetdata/viktor-skill/commit/13ae15e255e1d35e8531f970c017d0c67649006f))
+- Read an empty cell for a domain or an AS as not checked, never as a no ([`13ae15e`](https://github.com/internetdata/viktor-skill/commit/13ae15e255e1d35e8531f970c017d0c67649006f))
+
 ## 1.1.2 - 2026-12-29
 
 ### Fixes
