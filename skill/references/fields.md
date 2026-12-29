@@ -15,7 +15,7 @@ In a list's rows the flags lose their `is_`: `vpn` there is `is_vpn` here. An em
 
 ## People hiding where they are
 
-- `is_relay`: a privacy relay such as iCloud Private Relay, which many iPhone users have on. Read this one first: a relay runs on hosting networks, so its address is often `is_hosting` as well and sometimes a proxy too. Report it as a relay, since the other flags describe the network it runs on.
+- `is_relay`: a privacy relay such as iCloud Private Relay, which many iPhone users have on. Read this one first: a relay runs on hosting networks, so its address is often `is_hosting` as well and sometimes a proxy too. Report it as a relay, and where a count of hosting or proxies has relays in it, say how many.
 - `is_vpn`: a VPN, with its provider in `vpn.provider_name` where it's known. Many people use one for work or for privacy.
 - `is_tor`: a Tor node. The field doesn't say which kind, so write "Tor node" and not "Tor exit".
 - `is_resproxy` and `is_mobproxy`: a residential or mobile proxy. The address belongs to a home or a phone, and someone else's traffic goes out through it. On a sign-up or an order this is the one to look at first.
