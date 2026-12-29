@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.1 - 2026-12-29
+
+### Fixes
+
+- Ask before a long list goes past the quota, since that can be billed ([`ed80977`](https://github.com/internetdata/viktor-skill/commit/ed809778a217ebd001c67c9b37bab45b056b5f2d))
+
 ## 1.1.0 - 2026-12-29
 
 ### Features
