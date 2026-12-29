@@ -1,6 +1,6 @@
 # What each field means
 
-A field missing from an answer and named in `coverage.not_included` wasn't checked. A field that is there and `false` was.
+A field missing from an answer and named in `coverage.not_included` wasn't checked, and neither was a `null` in a domain's or an AS's row. A field that is there and `false` was.
 
 In a list's rows the flags lose their `is_`: `vpn` there is `is_vpn` here. An empty `kinds` means that nothing was found among what was checked.
 
@@ -15,12 +15,12 @@ In a list's rows the flags lose their `is_`: `vpn` there is `is_vpn` here. An em
 
 ## People hiding where they are
 
-- `is_relay`: a privacy relay such as iCloud Private Relay, which many iPhone users have on. Read this one first: a relay runs on hosting networks, so its address is often `is_hosting` as well and sometimes a proxy too. Report it as a relay and leave those flags out of the count.
+- `is_relay`: a privacy relay such as iCloud Private Relay, which many iPhone users have on. Read this one first: a relay runs on hosting networks, so its address is often `is_hosting` as well and sometimes a proxy too. Report it as a relay, since the other flags describe the network it runs on.
 - `is_vpn`: a VPN, with its provider in `vpn.provider_name` where it's known. Many people use one for work or for privacy.
 - `is_tor`: a Tor node. The field doesn't say which kind, so write "Tor node" and not "Tor exit".
 - `is_resproxy` and `is_mobproxy`: a residential or mobile proxy. The address belongs to a home or a phone, and someone else's traffic goes out through it. On a sign-up or an order this is the one to look at first.
 - `is_dcproxy` and `is_pubproxy`: a proxy in a data center, or one that anyone can use for free.
-- `is_ispproxy`: a proxy server on address space that an internet provider registers or announces. `ispproxy.confidence` says how sure we are: `high`, `medium` or `low`.
+- `is_ispproxy`: a proxy server on address space that an internet provider registers or announces. `ispproxy.confidence` says how sure we are: `high`, `medium` or `low`. Below `high`, the provider it names is only the likely one.
 
 ## Machines
 
