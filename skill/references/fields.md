@@ -18,7 +18,7 @@ A field missing from an answer and named in `coverage.not_included` wasn't check
 - `is_tor`: a Tor node. The field doesn't say which kind, so write "Tor node" and not "Tor exit".
 - `is_resproxy` and `is_mobproxy`: a residential or mobile proxy. The address belongs to a home or a phone, and someone else's traffic goes out through it. On a sign-up or an order this is the one to look at first.
 - `is_dcproxy` and `is_pubproxy`: a proxy in a data center, or one that anyone can use for free.
-- `is_ispproxy`: a proxy server on address space that an internet provider registers or announces. `ispproxy.confidence` says how sure the match is, and `low` isn't enough to refuse someone on its own.
+- `is_ispproxy`: a proxy server on address space that an internet provider registers or announces. `ispproxy.confidence` says how sure we are: `high`, `medium` or `low`.
 
 ## Machines
 
