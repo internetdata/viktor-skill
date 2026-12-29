@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.0 - 2026-12-29
+
+### Features
+
+- Look up several domains or AS numbers at once, and size up a VPN service by its name ([`908a5fe`](https://github.com/internetdata/viktor-skill/commit/908a5fe06ca92a350d96368270c24560812bb327))
+- Read a list answered short, and ask before a whole file goes to InternetData ([`908a5fe`](https://github.com/internetdata/viktor-skill/commit/908a5fe06ca92a350d96368270c24560812bb327))
+
 ## 1.0.1 - 2026-12-29
 
 ### Fixes
