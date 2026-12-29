@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.2 - 2026-12-29
+
+### Fixes
+
+- Ask before more than 50 lookups go past the quota, domains and ASNs too, and tell a bot that only claims its name ([`9019f9a`](https://github.com/internetdata/viktor-skill/commit/9019f9aed27c28242472d65c1cee363c8050a262))
+
 ## 1.1.1 - 2026-12-29
 
 ### Fixes
